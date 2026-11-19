@@ -133,6 +133,8 @@
             "sess.name" = "PipeWire RTP stream";
             "audio.rate" = 48000;
             "audio.channels" = 2;
+            "rtp.framecount" = 96;
+            "rtp.ptime" = 2.0;
             "audio.position" = [ "FL" "FR" ];
             "stream.props" = {
               "media.class" = "Audio/Sink";
