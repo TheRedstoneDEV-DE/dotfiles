@@ -46,9 +46,13 @@ description = "Nixos config flake";
     };
 
     tuxedo-rs.url = "github:TheRedstoneDEV-DE/tuxedo-rs/gemini-fix";
+
+    punktfunk.url = "git+https://git.unom.io/unom/punktfunk?ref=nix-stable";
+
+    luciole.url = "github:noctalia-dev/luciole";
   };
 
-  outputs = { nixpkgs, nixpkgs-stable, nixpkgs-unstable, custom-overrides, home-manager, check_mk_agent,  tuxedo-rs, ... }@inputs: 
+  outputs = { nixpkgs, nixpkgs-stable, nixpkgs-unstable, custom-overrides, home-manager, check_mk_agent,  tuxedo-rs, punktfunk, ... }@inputs: 
     let
       system = "x86_64-linux";
       pkgs-stable = nixpkgs-stable.legacyPackages.x86_64-linux;
@@ -75,6 +79,7 @@ description = "Nixos config flake";
             })
           ];
         }
+        punktfunk.nixosModules.default
         ./configuration.nix
         check_mk_agent.nixosModules.check_mk_agent
         	({ pkgs, ... }: {

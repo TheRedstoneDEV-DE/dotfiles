@@ -133,6 +133,11 @@ source ~/.profile
       name = "Breeze-Dark";
       package = pkgs.kdePackages.breeze-gtk;
     };
+    font = {
+      name = "JetBrains Mono Nerd Font";
+      size = 10;
+      package = pkgs.nerd-fonts.jetbrains-mono;
+    };
   };
 
   gtk.gtk4.theme = config.gtk.theme;
@@ -210,7 +215,17 @@ source ~/.profile
       "x-scheme-handler/steam" = "steam.desktop";
     };
   };
-  
+
+
+  xdg.configFile."hypr" = {
+    source = ./dotfiles/hypr;
+    recursive = true;
+  };
+
+  xdg.configFile."luciole" = {
+    source = ./dotfiles/luciole;
+    recursive = true;
+  };
 
   home.file = {
     # # Building this configuration will create a copy of 'dotfiles/screenrc' in
@@ -219,7 +234,6 @@ source ~/.profile
     # ".screenrc".source = dotfiles/screenrc;
     ".config/alacritty".source = dotfiles/alacritty;
     ".config/gtk-3.0".source = dotfiles/gtk-3.0;
-    ".config/hypr".source = dotfiles/hypr;
     ".config/qt5ct".source = dotfiles/qt5ct;
     ".config/qt6ct".source = dotfiles/qt6ct;
     ".config/synth-shell".source = dotfiles/synth-shell;

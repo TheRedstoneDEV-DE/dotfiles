@@ -1,5 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
+  imports = [ inputs.luciole.nixosModules.default ];
+
   environment.systemPackages = (with pkgs;[ 
     librewolf
     vlc
@@ -39,6 +41,7 @@
   programs.fuse.userAllowOther = true; # for kdeconnect
   hardware.bluetooth.enable = true;
   services.blueman.enable = true;
+  programs.luciole.enable = true;
 
   systemd.user.services.polkit-kde-authentication-agent-1 = {
     description = "polkit-kde-authentication-agent-1";
